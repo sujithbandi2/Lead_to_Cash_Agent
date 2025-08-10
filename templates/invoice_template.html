@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice - {{ invoice_id }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .company-info { background-color: #f5f5f5; padding: 20px; margin-bottom: 30px; }
+        .invoice-details { margin-bottom: 30px; }
+        .customer-info { margin-bottom: 30px; }
+        .items-table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        .items-table th, .items-table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        .items-table th { background-color: #f2f2f2; }
+        .totals { text-align: right; }
+        .total-row { font-weight: bold; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>INVOICE</h1>
+    </div>
+
+    <div class="company-info">
+        <h2>Electronics Manufacturing Company</h2>
+        <p>123 Manufacturing Street<br>
+        Tech City, TC 12345<br>
+        Phone: (555) 123-4567<br>
+        Email: sales@electronicsmanufacturing.com</p>
+    </div>
+
+    <div class="invoice-details">
+        <p><strong>Invoice Number:</strong> {{ invoice_id }}<br>
+        <strong>Invoice Date:</strong> {{ invoice_date }}<br>
+        <strong>Due Date:</strong> {{ due_date }}</p>
+    </div>
+
+    <div class="customer-info">
+        <h3>Bill To:</h3>
+        <p>{{ customer_company }}<br>
+        {{ customer_name }}<br>
+        {{ customer_email }}</p>
+    </div>
+
+    <table class="items-table">
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>${{ "%.2f"|format(item.unit_price) }}</td>
+                <td>${{ "%.2f"|format(item.total) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="totals">
+        <p>Subtotal: ${{ "%.2f"|format(subtotal) }}</p>
+        {% if discount > 0 %}
+        <p>Discount: -${{ "%.2f"|format(discount) }}</p>
+        {% endif %}
+        <p>Tax: ${{ "%.2f"|format(tax) }}</p>
+        <p class="total-row">Total: ${{ "%.2f"|format(total) }}</p>
+    </div>
+
+    <div style="margin-top: 40px;">
+        <p><strong>Payment Terms:</strong> Net 30 days</p>
+        <p><strong>Thank you for your business!</strong></p>
+    </div>
+</body>
+</html>

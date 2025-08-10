@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Quote - {{ quote_id }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .company-info { background-color: #e8f4f8; padding: 20px; margin-bottom: 30px; }
+        .quote-details { margin-bottom: 30px; }
+        .customer-info { margin-bottom: 30px; }
+        .items-table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        .items-table th, .items-table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        .items-table th { background-color: #f2f2f2; }
+        .totals { text-align: right; }
+        .total-row { font-weight: bold; font-size: 1.2em; color: #0066cc; }
+        .terms { background-color: #f9f9f9; padding: 15px; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>QUOTATION</h1>
+    </div>
+
+    <div class="company-info">
+        <h2>Electronics Manufacturing Company</h2>
+        <p>123 Manufacturing Street<br>
+        Tech City, TC 12345<br>
+        Phone: (555) 123-4567<br>
+        Email: sales@electronicsmanufacturing.com</p>
+    </div>
+
+    <div class="quote-details">
+        <p><strong>Quote Number:</strong> {{ quote_id }}<br>
+        <strong>Quote Date:</strong> {{ quote_date }}<br>
+        <strong>Valid Until:</strong> {{ valid_until }}</p>
+    </div>
+
+    <div class="customer-info">
+        <h3>Quote For:</h3>
+        <p>{{ customer_company }}<br>
+        {{ customer_name }}<br>
+        {{ customer_email }}</p>
+    </div>
+
+    <table class="items-table">
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>${{ "%.2f"|format(item.unit_price) }}</td>
+                <td>${{ "%.2f"|format(item.total) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="totals">
+        <p>Subtotal: ${{ "%.2f"|format(subtotal) }}</p>
+        {% if discount > 0 %}
+        <p>Volume Discount: -${{ "%.2f"|format(discount) }}</p>
+        {% endif %}
+        <p>Tax: ${{ "%.2f"|format(tax) }}</p>
+        <p class="total-row">Total: ${{ "%.2f"|format(total) }}</p>
+    </div>
+
+    <div class="terms">
+        <h3>Terms & Conditions</h3>
+        <p>• This quote is valid for 30 days from the date above</p>
+        <p>• Prices include standard packaging and delivery</p>
+        <p>• Payment terms: Net 30 days</p>
+        <p>• All work performed according to industry standards</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <p><strong>Ready to proceed? Contact us at (555) 123-4567</strong></p>
+    </div>
+</body>
+</html>

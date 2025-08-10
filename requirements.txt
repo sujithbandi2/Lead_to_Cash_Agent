@@ -1,0 +1,13 @@
+streamlit
+pandas
+plotly
+langchain
+langchain-groq
+langgraph
+python-dotenv
+openpyxl
+fpdf2
+jinja2
+# smtplib-ssl
+datetime
+uuid

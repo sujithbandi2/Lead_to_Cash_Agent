@@ -1,0 +1,10 @@
+{
+  "welcome_qualified": {
+    "subject": "Welcome to Electronics Manufacturing - Your Quote Awaits!",
+    "body": "\nDear {customer_name},\n\nWelcome to Electronics Manufacturing! We're excited to work with {company_name} on your upcoming {interest_category} project.\n\nBased on your requirements, we believe we can provide an excellent solution within your ${estimated_budget:,} budget and {purchase_timeline} timeline.\n\nNext Steps:\n1. Explore our product catalog: [CATALOG_LINK]\n2. Schedule a consultation: [CONSULTATION_LINK] \n3. Get your custom quote: [QUOTE_LINK]\n\nOur team of experts is ready to discuss your specific requirements and provide a customized solution.\n\nBest regards,\nElectronics Manufacturing Team\n\nContact: sales@electronicsmanufacturing.com\nPhone: (555) 123-4567\n        "
+  },
+  "quote_ready": {
+    "subject": "Your Custom Quote is Ready - {quote_id}",
+    "body": "\nDear {customer_name},\n\nGreat news! Your custom quote is ready for review.\n\nQuote Summary:\n- Quote ID: {quote_id}\n- Total Amount: ${total_amount:,}\n- Valid Until: {valid_until}\n\nYou can review your quote here: [QUOTE_LINK]\n\nKey Benefits:\n\u2713 Competitive pricing with volume discounts\n\u2713 Fast delivery and reliable quality\n\u2713 Comprehensive warranty coverage\n\u2713 Expert technical support\n\nQuestions? Reply to this email or call us at (555) 123-4567.\n\nBest regards,\nElectronics Manufacturing Team\n        "
+  }
+}
